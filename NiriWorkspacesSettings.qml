@@ -11,6 +11,7 @@ import QtQuick
 import qs.Common
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginSettings {
     id: root
@@ -276,14 +277,14 @@ PluginSettings {
                 width: parent.width
                 spacing: Theme.spacingS
 
-                DankTextField {
+                DTextField {
                     id: newGroupField
 
                     width: parent.width - addButton.width - Theme.spacingS
                     placeholderText: "New group name"
                 }
 
-                DankButton {
+                DButton {
                     id: addButton
 
                     text: "Add"
@@ -375,7 +376,7 @@ PluginSettings {
                                 color: Theme.surfaceText
                             }
 
-                            DankTextField {
+                            DTextField {
                                 id: titleField
 
                                 anchors.left: parent.left
@@ -401,7 +402,7 @@ PluginSettings {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: Theme.spacingXS
 
-                                DankActionButton {
+                                DActionButton {
                                     buttonSize: 28
                                     iconName: groupCard.editing ? "check" : "edit"
                                     enabled: !groupCard.editing || titleField.valid
@@ -416,7 +417,7 @@ PluginSettings {
                                     }
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     buttonSize: 28
                                     iconName: "arrow_upward"
                                     enabled: groupCard.index > 0
@@ -426,7 +427,7 @@ PluginSettings {
                                     onClicked: editor.moveGroup(groupCard.index, -1)
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     buttonSize: 28
                                     iconName: "arrow_downward"
                                     enabled: groupCard.index < editor.groups.length - 1
@@ -436,7 +437,7 @@ PluginSettings {
                                     onClicked: editor.moveGroup(groupCard.index, 1)
                                 }
 
-                                DankActionButton {
+                                DActionButton {
                                     buttonSize: 28
                                     iconName: "delete"
                                     iconColor: Theme.surfaceVariantText
@@ -541,7 +542,7 @@ PluginSettings {
                 }
             }
 
-            DankButton {
+            DButton {
                 text: "Rescan niri config"
                 iconName: "refresh"
                 onClicked: NiriConfigService.reload()

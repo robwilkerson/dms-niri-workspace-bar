@@ -18,6 +18,7 @@ import qs.Common
 import qs.Services
 import qs.Widgets
 import qs.Modules.Plugins
+import qs.DCommon.Widgets
 
 PluginComponent {
     id: root
@@ -240,7 +241,7 @@ PluginComponent {
             // tab — PluginsTab owns `expandedPluginId` but nothing outside it
             // can set it — so this lands on the list, not on our entry.
             headerActions: Component {
-                DankActionButton {
+                DActionButton {
                     iconName: "settings"
                     iconColor: Theme.surfaceVariantText
                     buttonSize: 28
@@ -317,7 +318,7 @@ PluginComponent {
                         // FontLoader that registers exactly one instance at
                         // weight 400. font.weight alone therefore finds no
                         // heavier face and silently renders Regular; the wght
-                        // axis has to be driven directly. DankIcon does the
+                        // axis has to be driven directly. DIcon does the
                         // same for Material Symbols.
                         font.weight: wsRow.labelWeight
                         font.variableAxes: ({ "wght": wsRow.labelWeight })
@@ -441,7 +442,7 @@ PluginComponent {
                         anchors.verticalCenter: parent.verticalCenter
                         spacing: Theme.spacingS
 
-                        DankIcon {
+                        DIcon {
                             anchors.verticalCenter: parent.verticalCenter
                             name: "add"
                             size: Theme.fontSizeLarge

@@ -9,7 +9,7 @@
   "capabilities": ["dankbar-widget"],
   "component": "./NiriWorkspaces.qml",
   "settings": "./NiriWorkspacesSettings.qml",
-  "requires_dms": ">=1.4.0",
+  "requires_dms": ">=2.0.0",
   "dependencies": ["niri"],
   "permissions": ["settings_read", "settings_write"]
 }
